@@ -5,7 +5,6 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {getDeliveryOption, deliveryOptions} from '../../data/deliveryOptions.js';
 import {renderPaymentSummary} from './paymentSummary.js';
 
-
 export function renderOrderSummary() {
 
 
