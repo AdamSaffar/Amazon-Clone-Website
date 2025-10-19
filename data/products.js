@@ -37,6 +37,11 @@ class Product {
     return '';
   }
 }
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+*/
 
 class Clothing extends Product{
   sizeChartLink;
