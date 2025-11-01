@@ -64,27 +64,27 @@ export function renderPaymentSummary() {
 
   
   document.querySelector('.js-place-order')
-    .addEventListener('click', async () =>{
-      try {
-        const response = await fetch('https://supersimplebackend.dev/orders', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            cart: cart
-          })
-        });
+    .addEventListener('click', () =>{
+      const order = {
+        id: crypto.randomUUID(),
+        orderTime: Date.now(),
+        totalCostCents: totalCents,
+        products: cart.map(cartItem => ({
+          productId: cartItem.productId,
+          quantity: cartItem.quantity,
+          estimatedDeliveryTime:
+            Date.now() +
+            getDeliveryOption(cartItem.deliveryOptionId).deliveryDays * 24 * 60 * 60 * 1000
+        }))
+      };
 
-        const order = await response.json();
-        addOrder(order);
+      addOrder(order);
 
-        cart.length = 0;
-        saveToStorage();
-      } catch (error) {
-        console.log('Unexpected error. Try again later.');
-      }
+      // Clear cart and save
+      cart.length = 0;
+      saveToStorage();
+
+      // Redirect to orders page
       window.location.href = 'orders.html';
-
     });
 }

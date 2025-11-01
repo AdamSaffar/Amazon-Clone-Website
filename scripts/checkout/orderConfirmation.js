@@ -21,8 +21,17 @@ function handleBuyAgain(productId, quantity) {
 }
 function renderOrderConfirmation() {
   let orderSummaryHTML = '';
-
+  
+  if(!orders || orders.length === 0) {
+    document.querySelector('.js-order-confirmation')
+      .innerHTML = ` <p>No recent orders found.</p>`;
+      return;
+  }
   orders.forEach(order => {
+    if(!order || !order.products) {
+      console.warn('Skipping invalid order: ', order);
+      return;
+    }
     const dateString = dayjs(order.orderTime).format('dddd, MMMM D');
 
     orderSummaryHTML += `
@@ -49,7 +58,7 @@ function renderOrderConfirmation() {
       const matchingProduct = getProduct(product.productId);
       if (!matchingProduct) {
       console.warn('⚠️ Product not found for ID:', product.productId);
-      return; // Skip this product
+      return; 
       }
       const deliveryDate = dayjs(product.estimatedDeliveryTime).format('dddd, MMMM D');
 
