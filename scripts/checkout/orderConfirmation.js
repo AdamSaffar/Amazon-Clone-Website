@@ -1,4 +1,4 @@
-import { loadFromStorage } from '../../data/cart.js';
+import { loadFromStorage, addToCart, saveToStorage } from '../../data/cart.js';
 import { orders } from '../../data/orders.js';
 import { loadProductsFetch, getProduct } from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
@@ -11,6 +11,14 @@ loadProductsFetch().then(() => {
   renderOrderConfirmation();
   renderCartQuantity();
 });
+
+function handleBuyAgain(productId, quantity) {
+  for (let i = 0; i < quantity; i++) {
+    addToCart(productId);
+    saveToStorage();
+    renderCartQuantity();
+  }
+}
 function renderOrderConfirmation() {
   let orderSummaryHTML = '';
 
@@ -55,14 +63,16 @@ function renderOrderConfirmation() {
             <div class="product-name">${matchingProduct.name}</div>
             <div class="product-delivery-date">Arriving on: ${deliveryDate}</div>
             <div class="product-quantity">Quantity: ${product.quantity}</div>
-            <button class="buy-again-button button-primary">
+            <button class="buy-again-button button-primary js-buy-again"
+                    data-product-id= ${matchingProduct.id}
+                    data-quantity="${product.quantity}>
               <img class="buy-again-icon" src="images/icons/buy-again.png">
               <span class="buy-again-message">Buy it again</span>
             </button>
           </div>
 
           <div class="product-actions">
-            <a href="tracking.html">
+            <a href="tracking.html?orderId=${order.id}&productId=${product.productId}">
               <button class="track-package-button button-secondary">
                 Track package
               </button>
@@ -74,6 +84,14 @@ function renderOrderConfirmation() {
 
     orderSummaryHTML += `</div>`;
   });
-
   document.querySelector('.js-order-confirmation').innerHTML = orderSummaryHTML;
+
+  document.querySelectorAll('.js-buy-again')
+  .forEach((button) => {
+    button.addEventListener('click', () => {
+      const productId = button.dataset.productId;
+      const quantity = parseInt(button.dataset.quantity, 10) || 1;
+      handleBuyAgain(productId, quantity);
+    });
+  });
 }

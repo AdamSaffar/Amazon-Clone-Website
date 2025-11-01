@@ -99,3 +99,35 @@ select:focus,
 input:focus {
   outline: 2px solid rgb(255, 153, 0);
 }
+
+.quantity-edit-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.quantity-edit-container label {
+  font-weight: 500;
+  color: #333;
+}
+
+.quantity-input {
+  width: 45px;
+  padding: 2px 4px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.link-primary {
+  color: #0073e6;
+  cursor: pointer;
+  margin-left: 5px;
+  text-decoration: none;
+}
+
+.link-primary:hover {
+  text-decoration: underline;
+}

@@ -1,9 +1,40 @@
-import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
+import {cart, removeFromCart, updateDeliveryOption, updateCartQuantity, saveToStorage} from '../../data/cart.js';
 import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {getDeliveryOption, deliveryOptions} from '../../data/deliveryOptions.js';
 import {renderPaymentSummary} from './paymentSummary.js';
+import {renderCartQuantity} from '../../data/cartHeader.js';
+
+
+function attachQuantityUpdateHandlers(productId) {
+  const container = document.querySelector(`.js-product-quantity-${productId}`);
+
+  container.querySelector('.js-save-link').addEventListener('click', () => {
+    const input = container.querySelector('.js-quantity-input');
+    const newQuantity = parseInt(input.value, 10);
+
+    if (isNaN(newQuantity) || newQuantity <= 0) {
+      alert('Please enter a valid quantity.');
+      return;
+    }
+
+    updateCartQuantity(productId, newQuantity);
+    saveToStorage();
+    renderOrderSummary();
+    renderPaymentSummary();
+    renderCartQuantity();
+  });
+  container.querySelector('.js-delete-link').addEventListener('click', () => {
+    removeFromCart(productId);
+    saveToStorage();
+    renderOrderSummary();
+    renderPaymentSummary();
+    renderCartQuantity();
+  });
+}
+
+
 
 export function renderOrderSummary() {
 
@@ -46,7 +77,8 @@ export function renderOrderSummary() {
             <span>
               Quantity: <span class="quantity-label">${cartItem.quantity}</span>
             </span>
-            <span class="update-quantity-link link-primary">
+            <span class="update-quantity-link link-primary js-update-link"
+                  data-product-id="${matchingProduct.id}">
               Update
             </span>
             <span class="delete-quantity-link link-primary js-delete-link
@@ -118,9 +150,42 @@ export function renderOrderSummary() {
         container.remove();
 
         renderPaymentSummary();
+        renderCartQuantity();
       });
     });
 
+    document.querySelectorAll('.js-update-link')
+      .forEach((link) => {
+        link.addEventListener('click', () => {
+          const productId = link.dataset.productId;
+          const container = document.querySelector(`.js-product-quantity-${productId}`);
+          const quantityLabel = container.querySelector('.quantity-label');
+          const currentQuantity = quantityLabel.textContent;
+          container.innerHTML = 
+          `
+            <div class="quantity-edit-container">
+              <label>Quantity:</label>
+              <input 
+                class="quantity-input js-quantity-input" 
+                type="number" 
+                min="1" 
+                value="${currentQuantity}">
+              <span 
+                class="save-quantity-link link-primary js-save-link" 
+                data-product-id="${productId}">
+                Save
+              </span>
+              <span 
+                class="delete-quantity-link link-primary js-delete-link"
+                data-product-id="${productId}">
+                Delete
+              </span>
+            </div>
+          `;
+
+          attachQuantityUpdateHandlers(productId);
+        });
+      });
 
   document.querySelectorAll('.js-delivery-option')
     .forEach((element) => {

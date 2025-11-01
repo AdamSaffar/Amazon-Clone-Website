@@ -72,3 +72,10 @@ export function loadCart(fun) {
   xhr.open('GET', 'https://supersimplebackend.dev/cart');
   xhr.send();
 }
+
+export function updateCartQuantity(productId, newQuantity) {
+  const matchingItem = cart.find(item => item.productId === productId);
+  if (matchingItem) {
+    matchingItem.quantity = newQuantity;
+  }
+}

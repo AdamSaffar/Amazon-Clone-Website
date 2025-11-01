@@ -79,8 +79,15 @@ function renderProductsGrid() {
   document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     button.addEventListener('click', () => {
         const productId = button.dataset.productId;
-        addToCart(productId);
-        updateCartQuantity();
+        const productContainer = button.closest('.product-container');
+        const quantitySelect = productContainer.querySelector('select');
+        const quantity = parseInt(quantitySelect.value, 10);
+        for(let i = 0; i < quantity; i++) {
+          addToCart(productId);
+          updateCartQuantity();
+        }
+        quantitySelect.value = '1';
+
       });
   });
 }
