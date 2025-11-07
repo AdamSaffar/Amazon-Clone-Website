@@ -6,7 +6,6 @@
 
   display: flex;
   justify-content: center;
-
   position: fixed;
   top: 0;
   left: 0;
@@ -53,6 +52,7 @@
     height: 35px;
     margin-top: 5px;
   }
+
 }
 
 .checkout-header-middle-section {
@@ -100,4 +100,11 @@
   .checkout-header-right-section {
     width: auto;
   }
+}
+
+.home-icon-silhouette {
+  width: 40px;
+  margin-top: 0;
+  cursor: pointer;
+
 }

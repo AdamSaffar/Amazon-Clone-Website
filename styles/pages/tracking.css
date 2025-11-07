@@ -79,3 +79,9 @@
   border-radius: 50px;
   width: 50%;
 }
+
+.home-icon-silhouette {
+  width: 40px;
+  margin-top: 0;
+  cursor: pointer;
+}

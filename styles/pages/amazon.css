@@ -154,3 +154,9 @@
   padding: 8px;
   border-radius: 50px;
 }
+
+.home-icon-silhouette {
+  width: 40px;
+  margin-top: 0;
+  cursor: pointer;
+}
